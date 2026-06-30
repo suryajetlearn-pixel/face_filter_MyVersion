@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Face Expression Filter</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>AI Expression Filter</h1>
+            <p>Real-time emotion detection & filtering</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Camera & Canvas Wrapper -->
+            <div class="video-container glass-panel">
+                <div class="loader" id="loader">Loading AI Models...</div>
+                <video id="video" width="720" height="560" autoplay muted playsinline></video>
+                <!-- Canvas for drawing filters over the video -->
+                <canvas id="filter-canvas"></canvas>
+            </div>
+
+            <!-- Dashboard/Stats -->
+            <aside class="dashboard">
+                <div class="stat-card glass-panel">
+                    <h3>Current Emotion</h3>
+                    <div id="emotion-display" class="emotion-text">Neutral 😐</div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <h3>Confidence</h3>
+                    <div class="progress-bar-container">
+                        <div id="confidence-bar" class="progress-bar"></div>
+                    </div>
+                    <div id="confidence-text">0%</div>
+                </div>
+
+                <div class="stat-card glass-panel flex-row">
+                    <div>
+                        <h3>Camera Status</h3>
+                        <div id="camera-status" class="status-indicator waiting">Waiting</div>
+                    </div>
+                    <div>
+                        <h3>FPS</h3>
+                        <div id="fps-counter" class="fps-text">0</div>
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls glass-panel">
+                    <h3>Controls</h3>
+                    <button id="btn-start" class="btn primary">Start Camera</button>
+                    <button id="btn-stop" class="btn danger" disabled>Stop Camera</button>
+                    <button id="btn-toggle-filters" class="btn secondary">Disable Filters</button>
+                    <button id="btn-capture" class="btn accent" disabled>Capture Photo</button>
+                    <button id="btn-fullscreen" class="btn secondary">Fullscreen</button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- face-api.js from CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="script.js"></script>
+</body>
+</html>
